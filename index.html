@@ -931,8 +931,8 @@
       startProfileBannerAutoPlay();
     }
 
-    // Daftar item portofolio (edit langsung di bawah ini untuk menambah, mengubah, atau menghapus produk)
-    const PORTFOLIO_ITEMS = [
+    // Daftar cadangan bawaan jika data/portfolio.json belum terbaca
+    const FALLBACK_PORTFOLIO_ITEMS = [
       {
         id: 101,
         category: "Tali ID Card",
@@ -953,35 +953,30 @@
         title: "Yoyo ID Card Resin Custom Logo",
         caption: "Yoyo card holder dengan logo perusahaan berlapis resin timbul mengilap serta tarikan pegas yang lancar dan kuat.",
         image: "https://placehold.co/1080x1440/0A365C/D4A438?text=Yoyo+Logo+Resin"
-      },
-      {
-        id: 104,
-        category: "Tali ID Card",
-        title: "Tali ID Card Nylon Sablon Instansi",
-        caption: "Tali lanyard berbahan nylon tenunan kuat dengan sablon presisi yang nyaman dipakai beraktivitas sepanjang hari.",
-        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Nylon"
-      },
-      {
-        id: 105,
-        category: "ID Card",
-        title: "ID Card Art Paper Event & Seminar",
-        caption: "Pilihan cetak ID card art paper dengan warna tajam dan rapi untuk kebutuhan acara, workshop, maupun kepanitiaan.",
-        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=ID+Card+Art+Paper"
-      },
-      {
-        id: 106,
-        category: "Tali ID Card",
-        title: "Tali ID Card Leather Eksklusif",
-        caption: "Tali identitas berbahan leather yang memberikan kesan formal, elegan, dan profesional bagi perusahaan maupun manajemen.",
-        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Leather"
       }
     ];
 
+    let PORTFOLIO_ITEMS = FALLBACK_PORTFOLIO_ITEMS.map((item) => ({ ...item }));
     const OPEN_CAPTIONS = new Set();
     const PORTFOLIO_SLIDE_SIZE = 6;
     let currentPortfolioSlide = 1;
     let currentPortfolioCategory = "all";
     let showAllPortfolioItems = false;
+
+    async function loadPortfolioFromJson() {
+      try {
+        const res = await fetch("data/portfolio.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.items) && data.items.length > 0) {
+          PORTFOLIO_ITEMS = data.items;
+          currentPortfolioSlide = 1;
+          renderPortfolioGrid();
+        }
+      } catch (err) {
+        // Tetap pakai FALLBACK_PORTFOLIO_ITEMS jika gagal memuat JSON
+      }
+    }
 
     function getFilteredPortfolioItems() {
       if (currentPortfolioCategory === "all") {
@@ -1251,6 +1246,7 @@
       renderProfileBannerSlideshow();
       startProfileBannerAutoPlay();
       renderPortfolioGrid();
+      loadPortfolioFromJson();
     });
   </script>
 </body>
