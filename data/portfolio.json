@@ -2,21 +2,17 @@
   "profileBanner": [
     {
       "id": 201,
-      "alt": "Tali Id Card",
-      "image": "/godongmas-web/img/5.jpg"
-    },
-    {
-      "alt": "Tali Id Card",
-      "image": "/godongmas-web/img/1.jpg"
+      "alt": "Slide show 1",
+      "image": "/godongmas-web/img/fatimah-zahra-banner.png"
     }
   ],
   "items": [
     {
       "id": 101,
       "category": "Tali ID Card",
-      "title": "Tali ID Card Poliester Tissue Custom",
+      "title": "BUMN PLN",
       "caption": "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan.",
-      "image": "/godongmas-web/img/fatimahzahra.jpg"
+      "image": "/godongmas-web/img/pln.png"
     }
   ]
 }
