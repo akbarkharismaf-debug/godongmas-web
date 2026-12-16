@@ -2,8 +2,12 @@
   "profileBanner": [
     {
       "id": 201,
-      "alt": "Produksi Mandiri Tali ID Card Godongmas Sejak 2000",
-      "image": "https://placehold.co/1280x720/0A365C/D4A438?text=Godongmas+%7C+Produksi+Mandiri+Sejak+2000"
+      "alt": "Tali Id Card",
+      "image": "/godongmas-web/img/5.jpg"
+    },
+    {
+      "alt": "Tali Id Card",
+      "image": "/godongmas-web/img/1.jpg"
     }
   ],
   "items": [
