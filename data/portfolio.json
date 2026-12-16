@@ -1,25 +1,16 @@
 {
-  "items": [
+  "profileBanner": [
     {
-      "id": 101,
+      "image": "https://placehold.co/1280x720/0A365C/D4A438?text=Godongmas+%7C+Produksi+Mandiri+Sejak+2000",
+      "alt": "Produksi Mandiri Tali ID Card Godongmas Sejak 2000"
+    }
+  ],
+  "portfolio": [
+    {
+      "image": "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Tissue",
       "category": "Tali ID Card",
       "title": "Tali ID Card Poliester Tissue Custom",
-      "caption": "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan.",
-      "image": "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Tissue"
-    },
-    {
-      "id": 102,
-      "category": "ID Card",
-      "title": "ID Card PVC Standar Karyawan",
-      "caption": "Kartu identitas bahan PVC kaku, tahan air, dan awet untuk pemakaian harian pegawai instansi pemerintah, BUMN, dan swasta.",
-      "image": "https://placehold.co/1080x1440/0A365C/D4A438?text=ID+Card+PVC"
-    },
-    {
-      "id": 103,
-      "category": "Yoyo Logo",
-      "title": "Yoyo ID Card Resin Custom Logo",
-      "caption": "Yoyo card holder dengan logo perusahaan berlapis resin timbul mengilap serta tarikan pegas yang lancar dan kuat.",
-      "image": "https://placehold.co/1080x1440/0A365C/D4A438?text=Yoyo+Logo+Resin"
+      "caption": "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan."
     }
   ]
 }
