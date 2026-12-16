@@ -2,7 +2,7 @@ backend:
   name: github
   repo: akbarkharismaf-debug/godongmas-web
   branch: main
-  base_url: https://api.netlify.com
+  base_url: https://godongmas-auth.akbarkharismaf.workers.dev
   auth_endpoint: auth
 
 media_folder: "img"
