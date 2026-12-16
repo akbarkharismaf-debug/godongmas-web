@@ -21,7 +21,7 @@ collections:
             widget: "list"
             summary: "{{fields.alt}}"
             fields:
-              - label: "Gambar Banner (Rasio Persegi Panjang / Landscape)"
+              - label: "Gambar Banner (Persegi Panjang)"
                 name: "image"
                 widget: "image"
               - label: "Keterangan Gambar (Alt Text)"
@@ -30,7 +30,7 @@ collections:
                 default: "Produksi Mandiri Tali ID Card Godongmas"
 
           - label: "Daftar Portofolio Produk"
-            name: "portfolio"
+            name: "items"
             widget: "list"
             summary: "{{fields.category}} - {{fields.title}}"
             fields:
