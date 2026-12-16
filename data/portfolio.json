@@ -1,16 +1,18 @@
 {
   "profileBanner": [
     {
-      "image": "https://placehold.co/1280x720/0A365C/D4A438?text=Godongmas+%7C+Produksi+Mandiri+Sejak+2000",
-      "alt": "Produksi Mandiri Tali ID Card Godongmas Sejak 2000"
+      "id": 201,
+      "alt": "Produksi Mandiri Tali ID Card Godongmas Sejak 2000",
+      "image": "https://placehold.co/1280x720/0A365C/D4A438?text=Godongmas+%7C+Produksi+Mandiri+Sejak+2000"
     }
   ],
-  "portfolio": [
+  "items": [
     {
-      "image": "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Tissue",
+      "id": 101,
       "category": "Tali ID Card",
       "title": "Tali ID Card Poliester Tissue Custom",
-      "caption": "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan."
+      "caption": "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan.",
+      "image": "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Tissue"
     }
   ]
 }
