@@ -6,28 +6,44 @@ backend:
   auth_endpoint: auth
 
 media_folder: "img"
-public_folder: "img"
+public_folder: "/godongmas-web/img"
 
 collections:
-  - name: "portfolio"
-    label: "Portofolio Produk"
+  - name: "konten_web"
+    label: "Konten Website Godongmas"
     files:
-      - label: "Daftar Portofolio"
-        name: "portfolio_items"
+      - label: "Slideshow Profil & Portofolio"
+        name: "katalog"
         file: "data/portfolio.json"
-        format: "json"
         fields:
-          - label: "Daftar Item Portofolio"
-            name: "items"
+          - label: "Slideshow Profil (Banner Atas)"
+            name: "profileBanner"
             widget: "list"
-            summary: "{{fields.title}} ({{fields.category}})"
+            summary: "{{fields.alt}}"
             fields:
-              - { label: "ID Unik (Angka)", name: "id", widget: "number", value_type: "int", default: 201 }
+              - label: "Gambar Banner (Rasio Persegi Panjang / Landscape)"
+                name: "image"
+                widget: "image"
+              - label: "Keterangan Gambar (Alt Text)"
+                name: "alt"
+                widget: "string"
+                default: "Produksi Mandiri Tali ID Card Godongmas"
+
+          - label: "Daftar Portofolio Produk"
+            name: "portfolio"
+            widget: "list"
+            summary: "{{fields.category}} - {{fields.title}}"
+            fields:
+              - label: "Foto Produk (Rasio Potret 3:4)"
+                name: "image"
+                widget: "image"
               - label: "Kategori"
                 name: "category"
                 widget: "select"
                 options: ["Tali ID Card", "ID Card", "Yoyo Logo"]
-                default: "Tali ID Card"
-              - { label: "Judul Produk", name: "title", widget: "string" }
-              - { label: "Keterangan / Caption", name: "caption", widget: "text" }
-              - { label: "Foto Produk (Rasio 3:4)", name: "image", widget: "image" }
+              - label: "Judul Produk"
+                name: "title"
+                widget: "string"
+              - label: "Keterangan / Caption"
+                name: "caption"
+                widget: "text"
