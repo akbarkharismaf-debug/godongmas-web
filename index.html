@@ -805,7 +805,7 @@
 
   <!-- SCRIPT INTERAKTIF -->
   <script>
-    // Slideshow gambar banner profil (edit langsung daftar di bawah bila ingin mengganti gambar banner)
+    // Slideshow gambar banner profil (otomatis diperbarui dari data/portfolio.json jika tersedia)
     const PROFILE_BANNER_SLIDES = [
       {
         id: 201,
@@ -963,18 +963,41 @@
     let currentPortfolioCategory = "all";
     let showAllPortfolioItems = false;
 
-    async function loadPortfolioFromJson() {
+    async function loadCatalogFromJson() {
       try {
         const res = await fetch("data/portfolio.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) return;
         const data = await res.json();
-        if (data && Array.isArray(data.items) && data.items.length > 0) {
-          PORTFOLIO_ITEMS = data.items;
+        if (!data || typeof data !== "object") return;
+
+        if (Array.isArray(data.profileBanner) && data.profileBanner.length > 0) {
+          PROFILE_BANNER_SLIDES.length = 0;
+          data.profileBanner.forEach((slide, idx) => {
+            PROFILE_BANNER_SLIDES.push({
+              id: slide.id || (200 + idx + 1),
+              alt: slide.alt || "Banner Profil Godongmas",
+              image: slide.image
+            });
+          });
+          currentProfileSlideIndex = 0;
+          renderProfileBannerSlideshow();
+          startProfileBannerAutoPlay();
+        }
+
+        const rawItems = Array.isArray(data.items)
+          ? data.items
+          : (Array.isArray(data.portfolio) ? data.portfolio : null);
+
+        if (rawItems && rawItems.length > 0) {
+          PORTFOLIO_ITEMS = rawItems.map((item, idx) => ({
+            id: item.id || (100 + idx + 1),
+            ...item
+          }));
           currentPortfolioSlide = 1;
           renderPortfolioGrid();
         }
       } catch (err) {
-        // Tetap pakai FALLBACK_PORTFOLIO_ITEMS jika gagal memuat JSON
+        // Tetap pakai data bawaan jika gagal memuat JSON
       }
     }
 
@@ -1246,7 +1269,7 @@
       renderProfileBannerSlideshow();
       startProfileBannerAutoPlay();
       renderPortfolioGrid();
-      loadPortfolioFromJson();
+      loadCatalogFromJson();
     });
   </script>
 </body>
