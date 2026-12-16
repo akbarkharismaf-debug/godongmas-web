@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <!-- Pengaturan karakter dan viewport responsif untuk semua perangkat -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Godongmas - Spesialis Tali ID Card, ID Card &amp; Yoyo Logo</title>
+
+  <!-- Tailwind CSS untuk tata letak responsif dan utilitas modern -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografi Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Palet utama: Biru Navy (#0A365C) & Emas Hangat (#D4A438) */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    /* Laci keterangan (caption) portofolio: tertutup secara bawaan hingga kartu diklik */
+    .caption-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out, opacity 0.25s ease-out;
+      opacity: 0;
+    }
+
+    .caption-drawer.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .caption-drawer-inner {
+      overflow: hidden;
+    }
+
+    /* Bingkai foto portofolio rasio potret 3:4 (setara 1080 x 1440 piksel feed Instagram) */
+    .ig-portrait-frame {
+      aspect-ratio: 3 / 4;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .ig-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* Render vektor logo persegi panjang tajam anti-pecah di layar standar maupun HiDPI/Retina */
+    .brand-logo-crisp {
+      height: 44px;
+      width: auto;
+      max-width: 220px;
+      display: block;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    @media (min-width: 640px) {
+      .brand-logo-crisp {
+        height: 48px;
+        max-width: 260px;
+      }
+    }
+
+    /* Media dan sematan selalu menyesuaikan lebar wadahnya */
+    img, video, canvas, iframe, embed, object {
+      max-width: 100%;
+    }
+
+    img, video {
+      height: auto;
+    }
+
+    /* ===== Penyesuaian khusus layar ponsel (di bawah 768px); tata letak desktop tidak berubah ===== */
+    @media (max-width: 767px) {
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body {
+        overflow-wrap: break-word;
+      }
+
+      /* Tautan menu tidak tertutup header yang menempel di atas */
+      section[id] {
+        scroll-margin-top: 5rem;
+      }
+
+      /* Ukuran teks minimal 16px agar nyaman dibaca di ponsel */
+      body .text-xs,
+      body .text-sm,
+      body .sm\:text-xs,
+      body .sm\:text-sm,
+      body .text-\[10px\],
+      body .text-\[11px\],
+      body .text-\[15px\],
+      body input,
+      body textarea,
+      body select {
+        font-size: 1rem;
+      }
+
+      body .text-xs:not([class*="leading-"]),
+      body .text-sm:not([class*="leading-"]),
+      body .sm\:text-xs:not([class*="leading-"]),
+      body .sm\:text-sm:not([class*="leading-"]),
+      body .text-\[10px\]:not([class*="leading-"]),
+      body .text-\[11px\]:not([class*="leading-"]) {
+        line-height: 1.5rem;
+      }
+
+      body code {
+        word-break: break-all;
+      }
+
+      /* Area sentuh minimal 44 x 44 piksel */
+      body button,
+      body a.inline-flex {
+        min-height: 44px;
+      }
+
+      body button {
+        min-width: 44px;
+      }
+
+      /* Titik slideshow profil: titik tetap kecil, area sentuhnya 44 x 44 piksel */
+      #profile-banner-dots {
+        gap: 0;
+        padding: 0;
+        bottom: 0;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      #profile-banner-dots > button {
+        box-sizing: content-box;
+        padding: 18px;
+        min-width: 0;
+        min-height: 0;
+        background-clip: content-box;
+        filter: drop-shadow(0 0 2px rgba(2, 6, 23, 0.7));
+      }
+
+      /* Tombol slide profil (tampil mulai 640px) */
+      #profile-slide-prev-btn,
+      #profile-slide-next-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body id="top" class="antialiased selection:bg-[#0A365C] selection:text-white">
+
+  <!-- 1. HEADER & NAVIGASI -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <!-- Klik logo langsung menuju halaman paling atas secara halus dan menutup menu mobile -->
+      <a
+        href="#top"
+        onclick="goToHomeTop(event)"
+        aria-label="Godongmas — Kembali ke halaman awal"
+        title="Godongmas — Kembali ke halaman awal"
+        class="shrink-0 flex items-center py-1 rounded-xl hover:opacity-90 transition focus:outline-none focus:ring-2 focus:ring-[#0A365C]"
+      >
+        <svg
+          id="brand-logo-vector"
+          viewBox="0 0 980 300"
+          preserveAspectRatio="xMinYMid meet"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="Godongmas"
+          class="brand-logo-crisp"
+        >
+          <!-- Lambang daun emas poligonal (#D4A438) -->
+          <g shape-rendering="geometricPrecision">
+            <path d="M22 206C16 196 24 186 35 191C47 197 58 206 72 201L81 217C59 227 33 221 22 206Z" fill="#D4A438" />
+            <path d="M70 190C54 152 68 96 118 68L136 72C97 105 84 148 84 192L70 190Z" fill="#D4A438" />
+            <path d="M137 76L147 146L91 187C91 143 105 107 137 76Z" fill="#D4A438" />
+            <path d="M145 72L206 78L155 142L145 72Z" fill="#DFB553" />
+            <path d="M150 153L175 218L95 194L150 153Z" fill="#DFB553" />
+            <path d="M158 148L209 85L183 214L158 148Z" fill="#E6C373" />
+            <path d="M161 63C200 68 236 57 268 32L216 72L161 63Z" fill="#DFB553" />
+            <path d="M221 77L273 37C264 70 251 98 237 121L221 77Z" fill="#DFC07A" />
+            <path d="M216 85L232 129L191 160L216 85Z" fill="#F2E2BA" />
+            <path d="M234 136L234 183L191 168L234 136Z" fill="#DFC68C" />
+          </g>
+
+          <!-- Tipografi stencil GODONGMAS warna navy (#0A365C) -->
+          <g fill="#0A365C" shape-rendering="geometricPrecision">
+            <path d="M228 164C201 164 182 183 182 208C182 233 201 252 228 252C249 252 264 242 268 225V203H228V218H251C249 230 239 236 228 236C211 236 199 224 199 208C199 192 211 180 228 180C238 180 246 184 251 190L263 178C255 169 243 164 228 164Z" />
+            <path d="M318 164C293 164 274 183 274 208C274 218 277 228 283 235L295 223C292 219 291 214 291 208C291 192 303 180 318 180C324 180 329 181 333 184L345 172C338 167 329 164 318 164ZM353 181L341 193C344 197 345 202 345 208C345 224 333 236 318 236C312 236 307 235 303 232L291 244C298 249 307 252 318 252C343 252 362 233 362 208C362 198 359 188 353 181Z" />
+            <path d="M372 166V250H389V166H372ZM396 166V182H406C422 182 434 193 434 208C434 223 422 234 406 234H396V250H406C431 250 451 232 451 208C451 184 431 166 406 166H396Z" />
+            <path d="M501 164C476 164 457 183 457 208C457 218 460 228 466 235L478 223C475 219 474 214 474 208C474 192 486 180 501 180C507 180 512 181 516 184L528 172C521 167 512 164 501 164ZM536 181L524 193C527 197 528 202 528 208C528 224 516 236 501 236C495 236 490 235 486 232L474 244C481 249 490 252 501 252C526 252 545 233 545 208C545 198 542 188 536 181Z" />
+            <path d="M555 166V250H572V197L608 250H625V166H608V219L572 166H555Z" />
+            <path d="M678 164C651 164 632 183 632 208C632 233 651 252 678 252C699 252 714 242 718 225V203H678V218H701C699 230 689 236 678 236C661 236 649 224 649 208C649 192 661 180 678 180C688 180 696 184 701 190L713 178C705 169 693 164 678 164Z" />
+            <path d="M726 166V250H742V199L761 229L780 199V250H796V166H780L761 198L742 166H726Z" />
+            <path d="M833 166L803 250H820L827 230H853L860 250H877L847 166H833ZM832 214L840 190L848 214H832Z" />
+            <path d="M918 164C899 164 885 174 885 189C885 218 932 211 932 228C932 234 926 238 917 238C907 238 899 234 894 228L883 240C891 248 903 252 917 252C937 252 950 241 950 226C950 197 903 203 903 188C903 182 909 178 918 178C926 178 932 181 937 186L948 174C940 167 930 164 918 164Z" />
+          </g>
+        </svg>
+      </a>
+
+      <!-- Menu Navigasi Desktop (4 Menu Utama) -->
+      <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-7 lg:gap-9 text-[15px] lg:text-base font-semibold text-[#0A365C]">
+        <a href="#profil" class="whitespace-nowrap hover:text-[#D4A438] transition">Profil</a>
+        <a href="#portofolio" class="whitespace-nowrap hover:text-[#D4A438] transition">Portofolio</a>
+        <a href="#hubungi-kami" class="whitespace-nowrap hover:text-[#D4A438] transition">Hubungi Kami</a>
+        <a href="#alamat" class="whitespace-nowrap hover:text-[#D4A438] transition">Alamat</a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <div class="flex items-center md:hidden shrink-0">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          onclick="toggleMobileMenu()"
+          aria-label="Buka menu navigasi"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+          class="p-2.5 rounded-xl text-[#0A365C] hover:bg-slate-100 transition"
+        >
+          <svg id="mobile-menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobile-menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Navigasi Mobile (4 Menu Utama) -->
+    <nav id="mobile-menu" aria-label="Navigasi Mobile" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1">
+      <a href="#profil" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-[#0A365C] hover:bg-slate-50 hover:text-[#D4A438] transition">Profil</a>
+      <a href="#portofolio" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-[#0A365C] hover:bg-slate-50 hover:text-[#D4A438] transition">Portofolio</a>
+      <a href="#hubungi-kami" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-[#0A365C] hover:bg-slate-50 hover:text-[#D4A438] transition">Hubungi Kami</a>
+      <a href="#alamat" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-[#0A365C] hover:bg-slate-50 hover:text-[#D4A438] transition">Alamat</a>
+    </nav>
+  </header>
+
+  <!-- 2. BAGIAN PROFIL PERUSAHAAN -->
+  <section id="profil" class="bg-[#F8FAFC] border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Teks Profil Utama -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Slideshow Persegi Panjang Responsif -->
+          <div id="profile-banner-slideshow-wrapper" class="w-full">
+            <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-slate-200 bg-[#0A365C] shadow-sm">
+              <div id="profile-banner-slides" class="w-full h-full"></div>
+
+              <button
+                id="profile-slide-prev-btn"
+                type="button"
+                onclick="changeProfileBannerSlide(-1)"
+                aria-label="Gambar profil sebelumnya"
+                class="hidden sm:flex absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/75 text-white items-center justify-center text-sm font-bold transition"
+              >
+                &lsaquo;
+              </button>
+              <button
+                id="profile-slide-next-btn"
+                type="button"
+                onclick="changeProfileBannerSlide(1)"
+                aria-label="Gambar profil berikutnya"
+                class="hidden sm:flex absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/75 text-white items-center justify-center text-sm font-bold transition"
+              >
+                &rsaquo;
+              </button>
+
+              <div id="profile-banner-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-xs"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0A365C]/10 border border-[#0A365C]/20 text-[#0A365C] text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-[#D4A438]"></span>
+              Berdiri &amp; Produksi Mandiri Sejak 2000
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D4A438]/15 border border-[#D4A438]/40 text-slate-800 text-xs sm:text-sm font-medium">
+              Online Marketing Sejak 2013
+            </span>
+          </div>
+
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
+            Godongmas adalah penyedia tali id card, yoyo, cardholder dan lain-lain. Kami memproduksi sendiri sejak tahun 2000 dan ber-marketing online sejak tahun 2013 hingga sekarang dengan klien dari instansi pemerintah, swasta, BUMN dan lembaga-lembaga lain dari seluruh penjuru negeri. Bagi kami kepuasan pelanggan dan konsumen adalah hal yang utama, meliputi kualitas pekerjaan, ketepatan waktu dan kejujuran.
+          </p>
+
+          <div class="pt-1 flex flex-col sm:flex-row gap-3.5">
+            <a href="#hubungi-kami" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#0A365C] text-white font-medium text-sm sm:text-base hover:bg-[#072642] transition shadow-sm">
+              <svg class="w-5 h-5 text-[#D4A438]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Hubungi Kami via WhatsApp
+            </a>
+            <a href="#portofolio" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white text-[#0A365C] border border-slate-300 font-medium text-sm sm:text-base hover:bg-slate-50 transition">
+              Lihat Portofolio Produk
+            </a>
+          </div>
+        </div>
+
+        <!-- Ringkasan Rekam Jejak & Nilai Layanan -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#C5932A]">Identitas Resmi</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-[#0A365C]/10 text-[#0A365C] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70">
+                <p class="text-2xl font-bold text-[#0A365C]">2000</p>
+                <p class="text-xs text-slate-600 mt-1">Produksi Mandiri Sejak 2000</p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70">
+                <p class="text-2xl font-bold text-[#C5932A]">2013</p>
+                <p class="text-xs text-slate-600 mt-1">Online Marketing Sejak 2013</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#0A365C] text-white space-y-1.5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#D4A438]">Klien Seluruh Penjuru Negeri</p>
+              <p class="text-sm text-slate-100 leading-relaxed">
+                Melayani pengadaan untuk <strong>Instansi Pemerintah, Perusahaan Swasta, BUMN</strong>, serta berbagai lembaga di Indonesia.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-600 pt-1">
+              <span>&#10003; Kualitas Pekerjaan</span>
+              <span>&#10003; Ketepatan Waktu</span>
+              <span>&#10003; Kejujuran</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. KEUNGGULAN & PILIHAN BAHAN PRODUK -->
+  <section id="keunggulan-bahan" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-20">
+      <!-- Keunggulan Layanan -->
+      <div>
+        <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-[#D4A438]/15 text-[#9A711C] border border-[#D4A438]/40 text-xs font-semibold uppercase tracking-wider mb-3">
+            Karena penting untuk perusahaan Anda!
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0A365C] tracking-tight">
+            Kenapa harus pesan di godongmas?
+          </h2>
+          <p class="mt-3 text-base sm:text-lg font-semibold text-slate-900">
+            Custom Tali ID Card &amp; Yoyo Card Holder dengan logo perusahaan sendiri
+          </p>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Branding profesional sebagai identitas yang dikenal perusahaan, praktis dan seragam dengan bahan berkualitas mudah digunakan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 shadow-sm hover:border-[#0A365C]/40 transition">
+            <div class="w-12 h-12 rounded-xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#0A365C] mb-2">Branding Profesional</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Memperkuat identitas yang dikenal perusahaan melalui custom logo perusahaan sendiri yang tercetak presisi dan berkelas.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 shadow-sm hover:border-[#0A365C]/40 transition">
+            <div class="w-12 h-12 rounded-xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#0A365C] mb-2">Praktis &amp; Seragam</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Memberikan kesan rapi dan seragam bagi seluruh karyawan maupun anggota instansi saat beraktivitas maupun menerima tamu.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 shadow-sm hover:border-[#0A365C]/40 transition">
+            <div class="w-12 h-12 rounded-xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-[#0A365C] mb-2">Bahan Berkualitas Mudah Digunakan</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Diproduksi langsung sejak tahun 2000 memakai material pilihan yang nyaman dikenakan, awet, dan praktis digunakan sehari-hari.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilihan Bahan Produk: Tali ID Card, ID Card, Yoyo Logo -->
+      <div class="pt-12 border-t border-slate-200/80">
+        <div class="max-w-2xl mb-10 sm:mb-12">
+          <p class="text-sm font-semibold text-[#C5932A] uppercase tracking-wider mb-2">Spesifikasi Material</p>
+          <h3 class="text-2xl sm:text-3xl font-bold text-[#0A365C] tracking-tight">Pilihan Bahan Produk</h3>
+          <p class="mt-2.5 text-slate-600 text-sm sm:text-base">
+            Material pilihan terbaik untuk setiap kategori produk pesanan perusahaan dan instansi Anda.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Tali ID Card -->
+          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center font-bold text-sm">
+                01
+              </div>
+              <h4 class="text-xl font-bold text-[#0A365C]">Tali ID Card</h4>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-700 border-t border-slate-200/80 pt-5">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D4A438] font-bold mt-0.5">&bull;</span>
+                <div>
+                  <p class="font-semibold text-slate-900">Poliester Tissue</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Permukaan rata, halus, lembut di kulit, ideal untuk cetak sublimasi full color.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D4A438] font-bold mt-0.5">&bull;</span>
+                <div>
+                  <p class="font-semibold text-slate-900">Nylon</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Serat tenunan kuat dan kokoh, cocok untuk sablon warna solid maupun kebutuhan harian.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D4A438] font-bold mt-0.5">&bull;</span>
+                <div>
+                  <p class="font-semibold text-slate-900">Leather</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Tampilan formal, elegan, dan eksklusif untuk identitas perusahaan atau pimpinan.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ID Card -->
+          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center font-bold text-sm">
+                02
+              </div>
+              <h4 class="text-xl font-bold text-[#0A365C]">ID Card</h4>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-700 border-t border-slate-200/80 pt-5">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D4A438] font-bold mt-0.5">&bull;</span>
+                <div>
+                  <p class="font-semibold text-slate-900">PVC</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Kaku, tahan air, awet setara kartu standar, dan mendukung cetak tajam untuk penggunaan jangka panjang.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D4A438] font-bold mt-0.5">&bull;</span>
+                <div>
+                  <p class="font-semibold text-slate-900">Art Paper</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Warna cetak tajam dan ekonomis untuk kebutuhan kartu identitas acara, seminar, atau keperluan sementara.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Yoyo Logo -->
+          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-10 h-10 rounded-xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center font-bold text-sm">
+                03
+              </div>
+              <h4 class="text-xl font-bold text-[#0A365C]">Yoyo Logo</h4>
+            </div>
+            <ul class="space-y-3.5 text-sm text-slate-700 border-t border-slate-200/80 pt-5">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D4A438] font-bold mt-0.5">&bull;</span>
+                <div>
+                  <p class="font-semibold text-slate-900">Resin-Coated Custom Logo</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Logo perusahaan custom berlapis coating resin timbul mengilap, tahan gores, anti-air, dan dipadukan badan yoyo yang kuat.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#D4A438] font-bold mt-0.5">&bull;</span>
+                <div>
+                  <p class="font-semibold text-slate-900">Card Holder Yoyo</p>
+                  <p class="text-xs text-slate-500 mt-0.5">Plastik ABS / PVC, dilengkapi klip dan tali retractable (yoyo), dapat dicetak logo perusahaan.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 sm:mt-12 rounded-2xl bg-[#0A365C] px-6 py-7 sm:px-10 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p class="text-base sm:text-lg font-medium text-white">
+            &ldquo;Nikmati kunjungan anda di website kami dan tentukan pilihan segera.&rdquo;
+          </p>
+          <a href="#hubungi-kami" class="shrink-0 px-5 py-2.5 rounded-xl bg-[#D4A438] text-[#0A365C] font-bold text-sm hover:bg-[#c5932a] transition">
+            Hubungi Kami
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PORTOFOLIO (RASIO POTRET 3:4, KETERANGAN TERSEMBUNYI HINGGA DIKLIK) -->
+  <section id="portofolio" class="py-16 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 sm:mb-12 gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#0A365C] tracking-tight">Portofolio</h2>
+          <span id="portfolio-count-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0A365C]/10 text-[#0A365C]">
+            0 Item
+          </span>
+        </div>
+      </div>
+
+      <!-- Bilah Navigasi Slide & Filter Kategori Portofolio -->
+      <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/90 px-4 py-3 shadow-sm">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 mr-1">Slide:</span>
+          <button
+            id="portfolio-prev-slide-btn"
+            type="button"
+            onclick="changePortfolioSlide(-1)"
+            aria-label="Slide portofolio sebelumnya"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-[#0A365C] hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            <span>&larr;</span>
+            <span>Sebelumnya</span>
+          </button>
+          <span id="portfolio-slide-indicator" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#0A365C]">
+            Slide 1 / 1
+          </span>
+          <button
+            id="portfolio-next-slide-btn"
+            type="button"
+            onclick="changePortfolioSlide(1)"
+            aria-label="Slide portofolio berikutnya"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold text-[#0A365C] hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition"
+          >
+            <span>Berikutnya</span>
+            <span>&rarr;</span>
+          </button>
+          <button
+            id="portfolio-view-mode-btn"
+            type="button"
+            onclick="togglePortfolioViewMode()"
+            class="px-3 py-1.5 rounded-xl bg-[#0A365C]/10 text-[#0A365C] text-xs font-semibold hover:bg-[#0A365C]/15 transition"
+          >
+            Lihat Semua
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-filter="all" onclick="setPortfolioCategoryFilter('all')" class="portfolio-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0A365C] text-white transition">
+            Semua
+          </button>
+          <button type="button" data-filter="Tali ID Card" onclick="setPortfolioCategoryFilter('Tali ID Card')" class="portfolio-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Tali ID Card
+          </button>
+          <button type="button" data-filter="ID Card" onclick="setPortfolioCategoryFilter('ID Card')" class="portfolio-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            ID Card
+          </button>
+          <button type="button" data-filter="Yoyo Logo" onclick="setPortfolioCategoryFilter('Yoyo Logo')" class="portfolio-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Yoyo Logo
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Galeri Portofolio dengan bingkai 3:4 (1080 x 1440 px) -->
+      <div id="portfolio-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5 items-start"></div>
+
+      <!-- Paginasi Angka Slide di Bagian Bawah Galeri -->
+      <div id="portfolio-slide-dots" class="mt-6 flex flex-wrap items-center justify-center gap-2"></div>
+    </div>
+  </section>
+
+  <!-- 5. HUBUNGI KAMI (2 TOMBOL WHATSAPP LANGSUNG + INSTAGRAM RESMI @tali_idcard) -->
+  <section id="hubungi-kami" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 sm:mb-12">
+        <p class="text-sm font-semibold text-[#C5932A] uppercase tracking-wider mb-2">Kontak Resmi</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#0A365C] tracking-tight">Hubungi Kami</h2>
+        <p class="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+          Silakan hubungi salah satu nomor WhatsApp resmi atau kunjungi Instagram <strong class="text-slate-800">Godongmas</strong> untuk konsultasi spesifikasi, katalog hasil produksi, dan pemesanan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- WhatsApp 1: +62 821-3367-5175 -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#0A365C]/10 text-[#0A365C] text-xs font-semibold">
+                WhatsApp 1
+              </span>
+              <p class="text-xl font-bold text-slate-900 mt-1">+62 821-3367-5175</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href="https://wa.me/6282133675175"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-[#0A365C] text-white font-medium text-sm hover:bg-[#072642] transition shadow-sm"
+            >
+              <svg class="w-4 h-4 text-[#D4A438]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Chat WhatsApp 1
+            </a>
+            <button
+              type="button"
+              onclick="copyWhatsAppNumber('+62 821-3367-5175', 'copy-feedback-1')"
+              class="px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-medium text-sm hover:bg-slate-100 transition"
+            >
+              Salin
+            </button>
+          </div>
+          <p id="copy-feedback-1" class="hidden text-xs font-medium text-[#0A365C]"></p>
+        </div>
+
+        <!-- WhatsApp 2: +62 813-8591-5565 -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#D4A438]/20 text-[#9A711C] text-xs font-semibold">
+                WhatsApp 2
+              </span>
+              <p class="text-xl font-bold text-slate-900 mt-1">+62 813-8591-5565</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href="https://wa.me/6281385915565"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-[#0A365C] text-white font-medium text-sm hover:bg-[#072642] transition shadow-sm"
+            >
+              <svg class="w-4 h-4 text-[#D4A438]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Chat WhatsApp 2
+            </a>
+            <button
+              type="button"
+              onclick="copyWhatsAppNumber('+62 813-8591-5565', 'copy-feedback-2')"
+              class="px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-medium text-sm hover:bg-slate-100 transition"
+            >
+              Salin
+            </button>
+          </div>
+          <p id="copy-feedback-2" class="hidden text-xs font-medium text-[#0A365C]"></p>
+        </div>
+
+        <!-- Instagram Resmi: @tali_idcard -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm flex flex-col justify-between space-y-6 md:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" ry="5" stroke-width="2" />
+                <circle cx="12" cy="12" r="4" stroke-width="2" />
+                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#D4A438]/20 text-[#9A711C] text-xs font-semibold">
+                Instagram Resmi
+              </span>
+              <p class="text-xl font-bold text-slate-900 mt-1">@tali_idcard</p>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Lihat update hasil produksi kami di Instagram.
+          </p>
+
+          <a
+            href="https://www.instagram.com/tali_idcard?cnvx=cDk1MWxybzNvYmhs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#D4A438] text-[#0A365C] font-bold text-sm hover:bg-[#c5932a] transition shadow-sm"
+          >
+            <span>Buka Instagram @tali_idcard</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ALAMAT & GOOGLE MAPS -->
+  <section id="alamat" class="py-16 sm:py-24 bg-[#F8FAFC] border-t border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Informasi Alamat -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="space-y-4">
+            <p class="text-sm font-semibold text-[#C5932A] uppercase tracking-wider">Lokasi Workshop</p>
+            <h2 class="text-2xl font-bold text-[#0A365C]">Alamat</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Melayani pemesanan dan pengiriman ke seluruh penjuru negeri serta kunjungan langsung ke workshop kami.
+            </p>
+            <div class="pt-2 space-y-3.5 text-sm text-slate-700">
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#0A365C] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>
+                  <strong class="text-slate-900">Godongmas</strong><br />
+                  Jl. Pergiwati IV No.20, Bulu Lor, Kec. Semarang Utara, Kota Semarang, Jawa Tengah 50179
+                </span>
+              </div>
+              <div class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#0A365C] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Senin - Sabtu: 08.00 - 21.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 mt-6 border-t border-slate-100">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jl.+Pergiwati+IV+No.20,+Bulu+Lor,+Kec.+Semarang+Utara,+Kota+Semarang,+Jawa+Tengah+50179"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center w-full gap-2 px-5 py-3 rounded-xl bg-[#D4A438] text-[#0A365C] font-bold text-sm hover:bg-[#c5932a] transition shadow-sm"
+            >
+              <span>Buka di Google Maps</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Peta Google Maps Interaktif -->
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 min-h-[320px] sm:min-h-[380px] bg-slate-100 shadow-sm">
+          <iframe
+            title="Peta Lokasi Godongmas - Jl. Pergiwati IV No.20, Bulu Lor, Semarang Utara"
+            src="https://maps.google.com/maps?q=Jl.%20Pergiwati%20IV%20No.20,%20Bulu%20Lor,%20Kec.%20Semarang%20Utara,%20Kota%20Semarang,%20Jawa%20Tengah%2050179&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full min-h-[320px] sm:min-h-[380px] border-0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-[#0A365C] text-slate-100 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#D4A438]"></span>
+        <span class="font-medium text-white">&copy; 2026 Godongmas reserved.</span>
+      </div>
+      <div class="text-slate-300 text-xs sm:text-sm">
+        <span>Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT INTERAKTIF -->
+  <script>
+    // Slideshow gambar banner profil (edit langsung daftar di bawah bila ingin mengganti gambar banner)
+    const PROFILE_BANNER_SLIDES = [
+      {
+        id: 201,
+        alt: "Produksi Mandiri Tali ID Card Godongmas Sejak 2000",
+        image: "https://placehold.co/1280x720/0A365C/D4A438?text=Godongmas+%7C+Produksi+Mandiri+Sejak+2000"
+      },
+      {
+        id: 202,
+        alt: "Layanan Custom Tali ID Card, ID Card & Yoyo Logo Seluruh Indonesia",
+        image: "https://placehold.co/1280x720/072642/D4A438?text=Custom+Tali+ID+Card+%26+Yoyo+Logo+Instansi"
+      },
+      {
+        id: 203,
+        alt: "Online Marketing Sejak 2013 untuk Instansi Pemerintah, BUMN & Swasta",
+        image: "https://placehold.co/1280x720/0A365C/F2E2BA?text=Online+Marketing+Sejak+2013+%7C+Kualitas+%26+Ketepatan+Waktu"
+      }
+    ];
+
+    let currentProfileSlideIndex = 0;
+    let profileBannerTimerId = null;
+    const PROFILE_SLIDE_INTERVAL_MS = 4500;
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderProfileBannerSlideshow() {
+      const slidesContainer = document.getElementById("profile-banner-slides");
+      const dotsContainer = document.getElementById("profile-banner-dots");
+      const prevBtn = document.getElementById("profile-slide-prev-btn");
+      const nextBtn = document.getElementById("profile-slide-next-btn");
+
+      if (!slidesContainer) return;
+
+      if (PROFILE_BANNER_SLIDES.length === 0) {
+        slidesContainer.innerHTML = `
+          <div class="w-full h-full flex items-center justify-center bg-[#0A365C] text-slate-200 text-xs sm:text-sm p-4 text-center">
+            Godongmas
+          </div>
+        `;
+        if (dotsContainer) dotsContainer.innerHTML = "";
+        if (prevBtn) prevBtn.classList.add("hidden");
+        if (nextBtn) nextBtn.classList.add("hidden");
+        return;
+      }
+
+      if (currentProfileSlideIndex >= PROFILE_BANNER_SLIDES.length) {
+        currentProfileSlideIndex = 0;
+      }
+      if (currentProfileSlideIndex < 0) {
+        currentProfileSlideIndex = PROFILE_BANNER_SLIDES.length - 1;
+      }
+
+      const activeSlide = PROFILE_BANNER_SLIDES[currentProfileSlideIndex];
+      const safeAlt = escapeHtml(activeSlide.alt || "Banner Profil Godongmas");
+      const safeImg = escapeHtml(activeSlide.image);
+      const fallbackImg = `https://placehold.co/1280x720/0A365C/D4A438?text=${encodeURIComponent("Godongmas")}`;
+
+      slidesContainer.innerHTML = `
+        <img
+          src="${safeImg}"
+          alt="${safeAlt}"
+          onerror="this.onerror=null;this.src='${fallbackImg}';"
+          class="w-full h-full object-cover object-center transition-opacity duration-500"
+        />
+      `;
+
+      const showNavArrows = PROFILE_BANNER_SLIDES.length > 1;
+      if (prevBtn) prevBtn.classList.toggle("sm:flex", showNavArrows);
+      if (nextBtn) nextBtn.classList.toggle("sm:flex", showNavArrows);
+
+      if (dotsContainer) {
+        if (!showNavArrows) {
+          dotsContainer.innerHTML = "";
+        } else {
+          dotsContainer.innerHTML = PROFILE_BANNER_SLIDES.map((_, idx) => {
+            const active = idx === currentProfileSlideIndex;
+            return `
+              <button
+                type="button"
+                onclick="goToProfileBannerSlide(${idx})"
+                aria-label="Slide gambar profil ${idx + 1}"
+                class="h-2 rounded-full transition-all ${active ? "w-5 bg-[#D4A438]" : "w-2 bg-white/60 hover:bg-white"}"
+              ></button>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    function startProfileBannerAutoPlay() {
+      stopProfileBannerAutoPlay();
+      if (PROFILE_BANNER_SLIDES.length <= 1) return;
+      profileBannerTimerId = setInterval(() => {
+        currentProfileSlideIndex = (currentProfileSlideIndex + 1) % PROFILE_BANNER_SLIDES.length;
+        renderProfileBannerSlideshow();
+      }, PROFILE_SLIDE_INTERVAL_MS);
+    }
+
+    function stopProfileBannerAutoPlay() {
+      if (profileBannerTimerId !== null) {
+        clearInterval(profileBannerTimerId);
+        profileBannerTimerId = null;
+      }
+    }
+
+    function changeProfileBannerSlide(delta) {
+      if (PROFILE_BANNER_SLIDES.length === 0) return;
+      currentProfileSlideIndex =
+        (currentProfileSlideIndex + delta + PROFILE_BANNER_SLIDES.length) % PROFILE_BANNER_SLIDES.length;
+      renderProfileBannerSlideshow();
+      startProfileBannerAutoPlay();
+    }
+
+    function goToProfileBannerSlide(index) {
+      if (PROFILE_BANNER_SLIDES.length === 0) return;
+      currentProfileSlideIndex = Math.max(0, Math.min(PROFILE_BANNER_SLIDES.length - 1, Number(index) || 0));
+      renderProfileBannerSlideshow();
+      startProfileBannerAutoPlay();
+    }
+
+    // Daftar item portofolio (edit langsung di bawah ini untuk menambah, mengubah, atau menghapus produk)
+    const PORTFOLIO_ITEMS = [
+      {
+        id: 101,
+        category: "Tali ID Card",
+        title: "Tali ID Card Poliester Tissue Custom",
+        caption: "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan.",
+        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Tissue"
+      },
+      {
+        id: 102,
+        category: "ID Card",
+        title: "ID Card PVC Standar Karyawan",
+        caption: "Kartu identitas bahan PVC kaku, tahan air, dan awet untuk pemakaian harian pegawai instansi pemerintah, BUMN, dan swasta.",
+        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=ID+Card+PVC"
+      },
+      {
+        id: 103,
+        category: "Yoyo Logo",
+        title: "Yoyo ID Card Resin Custom Logo",
+        caption: "Yoyo card holder dengan logo perusahaan berlapis resin timbul mengilap serta tarikan pegas yang lancar dan kuat.",
+        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=Yoyo+Logo+Resin"
+      },
+      {
+        id: 104,
+        category: "Tali ID Card",
+        title: "Tali ID Card Nylon Sablon Instansi",
+        caption: "Tali lanyard berbahan nylon tenunan kuat dengan sablon presisi yang nyaman dipakai beraktivitas sepanjang hari.",
+        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Nylon"
+      },
+      {
+        id: 105,
+        category: "ID Card",
+        title: "ID Card Art Paper Event & Seminar",
+        caption: "Pilihan cetak ID card art paper dengan warna tajam dan rapi untuk kebutuhan acara, workshop, maupun kepanitiaan.",
+        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=ID+Card+Art+Paper"
+      },
+      {
+        id: 106,
+        category: "Tali ID Card",
+        title: "Tali ID Card Leather Eksklusif",
+        caption: "Tali identitas berbahan leather yang memberikan kesan formal, elegan, dan profesional bagi perusahaan maupun manajemen.",
+        image: "https://placehold.co/1080x1440/0A365C/D4A438?text=Tali+ID+Card+Leather"
+      }
+    ];
+
+    const OPEN_CAPTIONS = new Set();
+    const PORTFOLIO_SLIDE_SIZE = 6;
+    let currentPortfolioSlide = 1;
+    let currentPortfolioCategory = "all";
+    let showAllPortfolioItems = false;
+
+    function getFilteredPortfolioItems() {
+      if (currentPortfolioCategory === "all") {
+        return PORTFOLIO_ITEMS;
+      }
+      return PORTFOLIO_ITEMS.filter(
+        (item) => String(item.category || "").toLowerCase() === currentPortfolioCategory.toLowerCase()
+      );
+    }
+
+    function syncCategoryFilterButtons() {
+      const buttons = document.querySelectorAll(".portfolio-filter-btn");
+      buttons.forEach((btn) => {
+        const isActive = btn.getAttribute("data-filter") === currentPortfolioCategory;
+        btn.className = isActive
+          ? "portfolio-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0A365C] text-white transition"
+          : "portfolio-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      });
+    }
+
+    function setPortfolioCategoryFilter(category) {
+      currentPortfolioCategory = category || "all";
+      currentPortfolioSlide = 1;
+      syncCategoryFilterButtons();
+      renderPortfolioGrid();
+    }
+
+    function changePortfolioSlide(delta) {
+      const filtered = getFilteredPortfolioItems();
+      const totalSlides = Math.max(1, Math.ceil(filtered.length / PORTFOLIO_SLIDE_SIZE));
+      showAllPortfolioItems = false;
+      currentPortfolioSlide = Math.min(totalSlides, Math.max(1, currentPortfolioSlide + delta));
+      renderPortfolioGrid();
+    }
+
+    function goToPortfolioSlide(slideNumber) {
+      const filtered = getFilteredPortfolioItems();
+      const totalSlides = Math.max(1, Math.ceil(filtered.length / PORTFOLIO_SLIDE_SIZE));
+      showAllPortfolioItems = false;
+      currentPortfolioSlide = Math.min(totalSlides, Math.max(1, Number(slideNumber) || 1));
+      renderPortfolioGrid();
+    }
+
+    function togglePortfolioViewMode() {
+      showAllPortfolioItems = !showAllPortfolioItems;
+      if (!showAllPortfolioItems) {
+        currentPortfolioSlide = 1;
+      }
+      renderPortfolioGrid();
+    }
+
+    function renderPortfolioSlideControls(totalFilteredItems) {
+      const prevBtn = document.getElementById("portfolio-prev-slide-btn");
+      const nextBtn = document.getElementById("portfolio-next-slide-btn");
+      const indicator = document.getElementById("portfolio-slide-indicator");
+      const modeBtn = document.getElementById("portfolio-view-mode-btn");
+      const dotsEl = document.getElementById("portfolio-slide-dots");
+
+      const totalSlides = Math.max(1, Math.ceil(totalFilteredItems / PORTFOLIO_SLIDE_SIZE));
+      if (currentPortfolioSlide > totalSlides) {
+        currentPortfolioSlide = totalSlides;
+      }
+
+      if (indicator) {
+        indicator.textContent = showAllPortfolioItems
+          ? `Semua (${totalFilteredItems})`
+          : `Slide ${currentPortfolioSlide} / ${totalSlides}`;
+      }
+
+      if (prevBtn) {
+        prevBtn.disabled = showAllPortfolioItems || totalFilteredItems === 0 || currentPortfolioSlide <= 1;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = showAllPortfolioItems || totalFilteredItems === 0 || currentPortfolioSlide >= totalSlides;
+      }
+      if (modeBtn) {
+        modeBtn.textContent = showAllPortfolioItems ? "Mode Slide (6/Slide)" : "Lihat Semua";
+      }
+
+      if (dotsEl) {
+        if (totalSlides <= 1 || showAllPortfolioItems || totalFilteredItems === 0) {
+          dotsEl.innerHTML = "";
+          return;
+        }
+        let buttonsHtml = "";
+        for (let slide = 1; slide <= totalSlides; slide += 1) {
+          const active = slide === currentPortfolioSlide;
+          buttonsHtml += `
+            <button
+              type="button"
+              onclick="goToPortfolioSlide(${slide})"
+              class="min-w-[36px] h-9 px-3 rounded-xl text-xs font-bold border transition ${
+                active
+                  ? "bg-[#0A365C] text-white border-[#0A365C] shadow-sm"
+                  : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+              }"
+            >
+              ${slide}
+            </button>
+          `;
+        }
+        dotsEl.innerHTML = buttonsHtml;
+      }
+    }
+
+    function renderPortfolioGrid() {
+      const grid = document.getElementById("portfolio-grid");
+      const badge = document.getElementById("portfolio-count-badge");
+      if (!grid) return;
+
+      const filteredItems = getFilteredPortfolioItems();
+      const totalSlides = Math.max(1, Math.ceil(filteredItems.length / PORTFOLIO_SLIDE_SIZE));
+      if (currentPortfolioSlide > totalSlides) {
+        currentPortfolioSlide = totalSlides;
+      }
+
+      if (badge) {
+        badge.textContent = currentPortfolioCategory === "all"
+          ? `${PORTFOLIO_ITEMS.length} Item`
+          : `${filteredItems.length} / ${PORTFOLIO_ITEMS.length} Item`;
+      }
+
+      renderPortfolioSlideControls(filteredItems.length);
+
+      if (filteredItems.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+            Belum ada item portofolio pada kategori ini.
+          </div>
+        `;
+        return;
+      }
+
+      const visibleItems = showAllPortfolioItems
+        ? filteredItems
+        : filteredItems.slice(
+            (currentPortfolioSlide - 1) * PORTFOLIO_SLIDE_SIZE,
+            currentPortfolioSlide * PORTFOLIO_SLIDE_SIZE
+          );
+
+      grid.innerHTML = visibleItems.map((item) => {
+        const isCaptionOpen = OPEN_CAPTIONS.has(item.id);
+        const safeTitle = escapeHtml(item.title);
+        const safeCategory = escapeHtml(item.category);
+        const safeCaption = escapeHtml(item.caption);
+        const safeImage = escapeHtml(item.image);
+        const fallbackImage = `https://placehold.co/1080x1440/0A365C/D4A438?text=${encodeURIComponent(String(item.title || "Godongmas").slice(0, 28))}`;
+
+        return `
+          <article class="group rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md transition">
+            <div class="relative ig-portrait-frame bg-slate-100">
+              <img
+                src="${safeImage}"
+                alt="${safeTitle}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackImage}';"
+                onclick="togglePortfolioCaption(${item.id})"
+                class="cursor-pointer transition duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
+
+            <div class="caption-drawer ${isCaptionOpen ? "is-open" : ""}">
+              <div class="caption-drawer-inner">
+                <div class="p-3.5 sm:p-4 border-t border-slate-100 space-y-1.5">
+                  <span class="inline-block px-2 py-0.5 rounded-md bg-[#0A365C]/10 text-[#0A365C] text-[10px] font-semibold uppercase tracking-wider">
+                    ${safeCategory}
+                  </span>
+                  <h3 class="text-xs sm:text-sm font-bold text-[#0A365C] leading-snug">
+                    ${safeTitle}
+                  </h3>
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    ${safeCaption}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function togglePortfolioCaption(itemId) {
+      if (OPEN_CAPTIONS.has(itemId)) {
+        OPEN_CAPTIONS.delete(itemId);
+      } else {
+        OPEN_CAPTIONS.add(itemId);
+      }
+      renderPortfolioGrid();
+    }
+
+    function setMobileMenuOpen(isOpen) {
+      const menu = document.getElementById("mobile-menu");
+      const btn = document.getElementById("mobile-menu-btn");
+      if (!menu || !btn) return;
+      menu.classList.toggle("hidden", !isOpen);
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      btn.setAttribute("aria-label", isOpen ? "Tutup menu navigasi" : "Buka menu navigasi");
+      document.getElementById("mobile-menu-icon-open")?.classList.toggle("hidden", isOpen);
+      document.getElementById("mobile-menu-icon-close")?.classList.toggle("hidden", !isOpen);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      setMobileMenuOpen(menu ? menu.classList.contains("hidden") : false);
+    }
+
+    function closeMobileMenu() {
+      setMobileMenuOpen(false);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMobileMenu();
+    });
+    window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+      if (event.matches) closeMobileMenu();
+    });
+
+    function goToHomeTop(event) {
+      if (event) {
+        event.preventDefault();
+      }
+      closeMobileMenu();
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+    function copyWhatsAppNumber(phoneNumber, feedbackElementId) {
+      const feedback = document.getElementById(feedbackElementId);
+      if (!feedback) return;
+
+      const showFeedback = (text) => {
+        feedback.textContent = text;
+        feedback.classList.remove("hidden");
+        clearTimeout(feedback._hideTimer);
+        feedback._hideTimer = setTimeout(() => {
+          feedback.classList.add("hidden");
+        }, 3000);
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard
+          .writeText(phoneNumber)
+          .then(() => showFeedback("Nomor WhatsApp berhasil disalin: " + phoneNumber))
+          .catch(() => fallbackCopy(phoneNumber, showFeedback));
+      } else {
+        fallbackCopy(phoneNumber, showFeedback);
+      }
+    }
+
+    function fallbackCopy(phoneNumber, showFeedback) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = phoneNumber;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showFeedback("Nomor WhatsApp berhasil disalin: " + phoneNumber);
+      } catch (err) {
+        showFeedback("Nomor WhatsApp: " + phoneNumber);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderProfileBannerSlideshow();
+      startProfileBannerAutoPlay();
+      renderPortfolioGrid();
+    });
+  </script>
+</body>
+</html>
