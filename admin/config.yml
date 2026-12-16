@@ -1,0 +1,33 @@
+backend:
+  name: github
+  repo: goodngmas-web
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "img"
+public_folder: "img"
+
+collections:
+  - name: "portfolio"
+    label: "Portofolio Produk"
+    files:
+      - label: "Daftar Portofolio"
+        name: "portfolio_items"
+        file: "data/portfolio.json"
+        format: "json"
+        fields:
+          - label: "Daftar Item Portofolio"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.category}})"
+            fields:
+              - { label: "ID Unik (Angka)", name: "id", widget: "number", value_type: "int", default: 201 }
+              - label: "Kategori"
+                name: "category"
+                widget: "select"
+                options: ["Tali ID Card", "ID Card", "Yoyo Logo"]
+                default: "Tali ID Card"
+              - { label: "Judul Produk", name: "title", widget: "string" }
+              - { label: "Keterangan / Caption", name: "caption", widget: "text" }
+              - { label: "Foto Produk (Rasio 3:4)", name: "image", widget: "image" }
