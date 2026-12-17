@@ -6,7 +6,7 @@ backend:
   auth_endpoint: auth
 
 media_folder: "img"
-public_folder: "/godongmas-web/img"
+public_folder: "/img"
 
 collections:
   - name: "konten_web"
