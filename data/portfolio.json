@@ -3,7 +3,7 @@
     {
       "id": 201,
       "alt": "Slide show 1",
-      "image": "/godongmas-web/img/fatimah-zahra-banner.png"
+      "image": "/img/fatimah-zahra-banner.png"
     }
   ],
   "items": [
@@ -12,7 +12,7 @@
       "category": "Tali ID Card",
       "title": "BUMN PLN",
       "caption": "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan.",
-      "image": "/godongmas-web/img/pln.png"
+      "image": "/img/pln.png"
     }
   ]
 }
