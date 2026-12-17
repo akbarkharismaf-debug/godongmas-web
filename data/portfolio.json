@@ -13,6 +13,12 @@
       "title": "BUMN PLN",
       "caption": "Bahan poliester tissue halus dengan hasil cetak full color tajam dan pengait praktis untuk kebutuhan instansi maupun perusahaan.",
       "image": "/godongmas-web/img/pln.png"
+    },
+    {
+      "image": "/godongmas-web/img/pln.png",
+      "category": "Tali ID Card",
+      "title": "pl",
+      "caption": "test"
     }
   ]
 }
