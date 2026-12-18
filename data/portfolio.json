@@ -3,7 +3,11 @@
     {
       "id": 201,
       "alt": "Asian Games 2018",
-      "image": "/img/banner.png"
+      "image": "/img/banner-asian-games-2018.png"
+    },
+    {
+      "alt": "Fatimah Zahra",
+      "image": "/img/banner-fatimah-zahra.png"
     }
   ],
   "items": [
