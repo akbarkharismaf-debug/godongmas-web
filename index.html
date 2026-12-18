@@ -47,13 +47,20 @@
       overflow: hidden;
     }
 
-    .ig-portrait-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
+    .ig-portrait-frame {
+  aspect-ratio: 1 / 1;
+  padding: 12px;
+  background: #fff;
+}
+
+.ig-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
 
     /* Render vektor logo persegi panjang tajam anti-pecah di layar standar maupun HiDPI/Retina */
     .brand-logo-crisp {
