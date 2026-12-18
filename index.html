@@ -848,7 +848,7 @@
 
       if (PROFILE_BANNER_SLIDES.length === 0) {
         slidesContainer.innerHTML = `
-          <div class="w-full h-full flex items-center justify-center bg-[#0A365C] text-slate-200 text-xs sm:text-sm p-4 text-center">
+          <div class="w-full h-full flex items-center justify-center bg-slate-100 text-[#0A365C] text-xs sm:text-sm p-4 text-center">
             Godongmas
           </div>
         `;
@@ -868,16 +868,30 @@
       const activeSlide = PROFILE_BANNER_SLIDES[currentProfileSlideIndex];
       const safeAlt = escapeHtml(activeSlide.alt || "Banner Profil Godongmas");
       const safeImg = escapeHtml(activeSlide.image);
-      const fallbackImg = `https://placehold.co/1280x720/0A365C/D4A438?text=${encodeURIComponent("Godongmas")}`;
+      const renderIndex = currentProfileSlideIndex;
 
-      slidesContainer.innerHTML = `
-        <img
-          src="${safeImg}"
-          alt="${safeAlt}"
-          onerror="this.onerror=null;this.src='${fallbackImg}';"
-          class="w-full h-full object-cover object-center transition-opacity duration-500"
-        />
-      `;
+      if (!slidesContainer.querySelector("img")) {
+        slidesContainer.innerHTML = `
+          <img
+            src="${safeImg}"
+            alt="${safeAlt}"
+            class="w-full h-full object-cover object-center"
+          />
+        `;
+      }
+
+      const preloader = new Image();
+      preloader.onload = () => {
+        if (currentProfileSlideIndex !== renderIndex) return;
+        slidesContainer.innerHTML = `
+          <img
+            src="${safeImg}"
+            alt="${safeAlt}"
+            class="w-full h-full object-cover object-center"
+          />
+        `;
+      };
+      preloader.src = activeSlide.image;
 
       const showNavArrows = PROFILE_BANNER_SLIDES.length > 1;
       if (prevBtn) prevBtn.classList.toggle("sm:flex", showNavArrows);
