@@ -66,6 +66,7 @@
       text-rendering: geometricPrecision;
       transform: translateZ(0);
       backface-visibility: hidden;
+      will-change: transform;
     }
 
     @media (min-width: 640px) {
@@ -874,7 +875,7 @@
           src="${safeImg}"
           alt="${safeAlt}"
           onerror="this.onerror=null;this.src='${fallbackImg}';"
-          class="w-full h-full object-cover object-center"
+          class="w-full h-full object-cover object-center transition-opacity duration-500"
         />
       `;
 
