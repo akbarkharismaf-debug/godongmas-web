@@ -2,16 +2,16 @@
   "profileBanner": [
     {
       "id": 201,
-      "alt": "Asian Games",
+      "alt": "Tali ID Card Asian Games 2018",
       "image": "/img/banner-asian-games.png"
     },
     {
       "id": 202,
-      "alt": "BUMN PLN",
+      "alt": "Tali ID Card BUMN PLN",
       "image": "/img/banner-bumn-pln.png"
     },
     {
-      "alt": "Jiale",
+      "alt": "Yoyo Logo Card Holder Jiale",
       "image": "/img/banner-jiale.png"
     }
   ],
