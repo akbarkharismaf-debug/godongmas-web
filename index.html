@@ -425,40 +425,35 @@
           </div>
         </div>
 
-        <!-- Bagian Daftar Partner & Nilai Layanan -->
+        <!-- BAGIAN DAFTAR PARTNER (BERSIH & AUTO-SLIDE) -->
         <div class="lg:col-span-5">
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
               <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-[#C5932A]">Daftar Partner</p>
               </div>
-              <div class="w-10 h-10 rounded-xl bg-[#0A365C]/10 text-[#0A365C] flex items-center justify-center">
+              <div class="w-11 h-11 rounded-xl bg-[#0A365C]/10 text-[#0A365C] flex items-center justify-center">
                 <!-- Icon Jabat Tangan / Kemitraan -->
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
             </div>
 
-            <!-- Container Slideshow Logo Partner -->
-            <div id="partner-carousel-container" class="relative p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 overflow-hidden" onmouseenter="pausePartnerSlideshow()" onmouseleave="resumePartnerSlideshow()">
-              <div class="text-center mb-2.5">
-                <span id="partner-slide-label" class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">Slide 1 dari 2</span>
+            <!-- Wadah Slideshow Logo (Tanpa Tombol Panah, Otomatis Bergulir) -->
+            <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200/70 overflow-hidden relative">
+              <div class="text-center mb-3">
+                <span id="partner-slide-label" class="text-[11px] font-semibold text-slate-500 bg-slate-200/50 px-2.5 py-0.5 rounded-full">Klien &amp; Partner Terpercaya</span>
               </div>
 
-              <!-- Tombol Panah Kiri -->
-              <button onclick="prevPartnerSlide()" aria-label="Partner sebelumnya" class="absolute left-1.5 top-[52%] -translate-y-1/2 w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-[#0A365C] hover:text-white transition shadow-sm z-10 text-xs font-bold">
-                &lsaquo;
-              </button>
-
-              <!-- Viewport Slide -->
-              <div class="relative min-h-[105px] overflow-hidden flex items-center">
-                <!-- Slide 1 -->
-                <div id="partner-slide-1" class="w-full grid grid-cols-4 gap-x-3 gap-y-4 items-center justify-items-center transition-opacity duration-300">
+              <!-- Area Logo (100% Bersih dari tombol panah) -->
+              <div class="relative min-h-[120px] flex items-center overflow-hidden">
+                <!-- Slide 1: 12 Logo -->
+                <div id="partner-slide-1" class="w-full grid grid-cols-4 gap-x-2.5 gap-y-3.5 items-center justify-items-center transition-all duration-500">
                   <img src="/img/partner/bumn.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=BUMN'" alt="BUMN" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/kemenkes.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=Kemenkes'" alt="Kementerian Kesehatan" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/kemendikbud.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=Kemendikbud'" alt="Kemendikbud" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
-                  <img src="/img/partner/bi.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=Bank+Indonesia'" alt="Bank Indonesia" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
+                  <img src="/img/partner/bi.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=BI'" alt="Bank Indonesia" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/pertamina.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=Pertamina'" alt="Pertamina" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/pln.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=PLN'" alt="PLN" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/bca.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=BCA'" alt="BCA" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
@@ -466,11 +461,11 @@
                   <img src="/img/partner/honda.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=Honda'" alt="Honda" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/jne.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=JNE'" alt="JNE" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/indomaret.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=Indomaret'" alt="Indomaret" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
-                  <img src="/img/partner/cito.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=CITO'" alt="Laboratorium Klinik Cito" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
+                  <img src="/img/partner/cito.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=CITO'" alt="CITO" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
                 </div>
 
-                <!-- Slide 2 -->
-                <div id="partner-slide-2" class="w-full grid grid-cols-3 gap-x-3 gap-y-4 items-center justify-items-center transition-opacity duration-300 hidden absolute top-0 left-0">
+                <!-- Slide 2: 6 Logo Sisanya -->
+                <div id="partner-slide-2" class="w-full grid grid-cols-3 gap-x-3 gap-y-4 items-center justify-items-center transition-all duration-500 hidden absolute top-0 left-0">
                   <img src="/img/partner/fatimah_zahra.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=Fatimah+Zahra'" alt="Fatimah Zahra Tour" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/nesia_pacific.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=PT+Nesia'" alt="PT. Nesia Pacific" class="h-5 sm:h-6 object-contain grayscale hover:grayscale-0 transition duration-300">
                   <img src="/img/partner/jiale.png" onerror="this.onerror=null;this.src='https://placehold.co/100x40/f1f5f9/0a365c?text=PT+Jiale'" alt="PT. Jiale Indonesia" class="h-6 sm:h-7 object-contain grayscale hover:grayscale-0 transition duration-300">
@@ -480,19 +475,14 @@
                 </div>
               </div>
 
-              <!-- Tombol Panah Kanan -->
-              <button onclick="nextPartnerSlide()" aria-label="Partner berikutnya" class="absolute right-1.5 top-[52%] -translate-y-1/2 w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-[#0A365C] hover:text-white transition shadow-sm z-10 text-xs font-bold">
-                &rsaquo;
-              </button>
-
-              <!-- Titik Navigasi (Dots) -->
-              <div class="flex justify-center gap-1.5 mt-2">
-                <button id="partner-dot-1" onclick="setPartnerSlide(1)" aria-label="Slide partner 1" class="w-2 h-2 rounded-full bg-[#0A365C] transition-all"></button>
-                <button id="partner-dot-2" onclick="setPartnerSlide(2)" aria-label="Slide partner 2" class="w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all"></button>
+              <!-- Indikator Slide: Sangat kecil dan minimalis, diletakkan di bawah (6px) -->
+              <div class="flex justify-center gap-2 mt-3.5">
+                <span id="partner-dot-1" class="w-1.5 h-1.5 rounded-full bg-[#0A365C] transition-all duration-300"></span>
+                <span id="partner-dot-2" class="w-1.5 h-1.5 rounded-full bg-slate-300 transition-all duration-300"></span>
               </div>
             </div>
 
-            <!-- Tetap dipertahankan seutuhnya -->
+            <!-- Klien Seluruh Penjuru Negeri (Tetap utuh) -->
             <div class="p-4 rounded-xl bg-[#0A365C] text-white space-y-1.5">
               <p class="text-xs font-semibold uppercase tracking-wider text-[#D4A438]">Klien Seluruh Penjuru Negeri</p>
               <p class="text-sm text-slate-100 leading-relaxed">
@@ -978,66 +968,40 @@
 
   <!-- SCRIPT INTERAKTIF -->
   <script>
-    // === SCRIPT SLIDESHOW LOGO PARTNER ===
+       // === SCRIPT SLIDESHOW LOGO PARTNER OTOMATIS (AUTO-SLIDE) ===
     let currentPartnerSlide = 1;
     const totalPartnerSlides = 2;
-    let partnerAutoplayTimer = null;
-    const PARTNER_AUTOPLAY_INTERVAL = 5000; // Ganti otomatis setiap 5 detik
+    const PARTNER_AUTOPLAY_INTERVAL = 4500; // Berganti slide setiap 4.5 detik secara otomatis
 
     function updatePartnerSlide() {
-      const slide1 = document.getElementById('partner-slide-1');
-      const slide2 = document.getElementById('partner-slide-2');
-      const label = document.getElementById('partner-slide-label');
-      const dot1 = document.getElementById('partner-dot-1');
-      const dot2 = document.getElementById('partner-dot-2');
+      const s1 = document.getElementById('partner-slide-1');
+      const s2 = document.getElementById('partner-slide-2');
+      const d1 = document.getElementById('partner-dot-1');
+      const d2 = document.getElementById('partner-dot-2');
 
-      if (!slide1 || !slide2) return;
+      if (!s1 || !s2) return;
 
       if (currentPartnerSlide === 1) {
-        slide2.classList.add('hidden', 'absolute');
-        slide1.classList.remove('hidden', 'absolute');
-        if (label) label.textContent = 'Slide 1 dari 2';
-        if (dot1) dot1.className = 'w-2 h-2 rounded-full bg-[#0A365C] transition-all';
-        if (dot2) dot2.className = 'w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
+        s2.classList.add('hidden', 'absolute');
+        s1.classList.remove('hidden', 'absolute');
+        if (d1) d1.className = 'w-1.5 h-1.5 rounded-full bg-[#0A365C] transition-all duration-300';
+        if (d2) d2.className = 'w-1.5 h-1.5 rounded-full bg-slate-300 transition-all duration-300';
       } else {
-        slide1.classList.add('hidden', 'absolute');
-        slide2.classList.remove('hidden', 'absolute');
-        if (label) label.textContent = 'Slide 2 dari 2';
-        if (dot1) dot1.className = 'w-2 h-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all';
-        if (dot2) dot2.className = 'w-2 h-2 rounded-full bg-[#0A365C] transition-all';
+        s1.classList.add('hidden', 'absolute');
+        s2.classList.remove('hidden', 'absolute');
+        if (d1) d1.className = 'w-1.5 h-1.5 rounded-full bg-slate-300 transition-all duration-300';
+        if (d2) d2.className = 'w-1.5 h-1.5 rounded-full bg-[#0A365C] transition-all duration-300';
       }
     }
 
-    function nextPartnerSlide() {
+    function autoPlayPartner() {
       currentPartnerSlide = currentPartnerSlide === totalPartnerSlides ? 1 : currentPartnerSlide + 1;
       updatePartnerSlide();
     }
 
-    function prevPartnerSlide() {
-      currentPartnerSlide = currentPartnerSlide === 1 ? totalPartnerSlides : currentPartnerSlide - 1;
-      updatePartnerSlide();
-    }
+    // Jalankan bergulir otomatis tanpa tombol panah
+    setInterval(autoPlayPartner, PARTNER_AUTOPLAY_INTERVAL);
 
-    function setPartnerSlide(slideNum) {
-      currentPartnerSlide = slideNum;
-      updatePartnerSlide();
-    }
-
-    function startPartnerSlideshow() {
-      if (partnerAutoplayTimer) clearInterval(partnerAutoplayTimer);
-      partnerAutoplayTimer = setInterval(nextPartnerSlide, PARTNER_AUTOPLAY_INTERVAL);
-    }
-
-    function pausePartnerSlideshow() {
-      if (partnerAutoplayTimer) {
-        clearInterval(partnerAutoplayTimer);
-        partnerAutoplayTimer = null;
-      }
-    }
-
-    function resumePartnerSlideshow() {
-      startPartnerSlideshow();
-    }
 
     // === SCRIPT BANNER PROFIL ===
     const PROFILE_BANNER_SLIDES = [
