@@ -63,14 +63,13 @@
       overflow: hidden;
     }
 
-.ig-portrait-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
+    .ig-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
 
     /* Render vektor logo persegi panjang tajam anti-pecah di layar standar maupun HiDPI/Retina */
     .brand-logo-crisp {
@@ -178,6 +177,103 @@
       #profile-slide-next-btn {
         width: 44px;
         height: 44px;
+      }
+    }
+
+    /* ===== Tombol & Popup WhatsApp Melayang ===== */
+    .wa-floating-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 9999; /* Selalu berada di paling atas konten lain */
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      pointer-events: auto;
+    }
+
+    /* Popup Teks "Chat Kami di WhatsApp" */
+    .wa-popup-bubble {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      padding: 10px 16px;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.12);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #E2E8F0;
+      animation: wa-slide-in 0.4s ease-out forwards;
+    }
+
+    /* Titik hijau berkedip (indikator online) */
+    .wa-online-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #25D366;
+      border-radius: 50%;
+      display: inline-block;
+      animation: wa-pulse-dot 1.8s infinite;
+    }
+
+    /* Tombol Bulat WhatsApp */
+    .wa-button {
+      background-color: #25D366;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .wa-button:hover {
+      background-color: #1EB855;
+      transform: scale(1.08);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+    }
+
+    /* Animasi muncul pertama kali */
+    @keyframes wa-slide-in {
+      from {
+        opacity: 0;
+        transform: translateX(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Animasi berkedip titik online */
+    @keyframes wa-pulse-dot {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* Penyesuaian khusus di layar HP/ponsel */
+    @media (max-width: 767px) {
+      .wa-floating-container {
+        bottom: 16px;
+        right: 16px;
+        gap: 8px;
+      }
+      .wa-popup-bubble {
+        display: none; /* Sembunyikan bubble teks di HP agar tidak menutupi layar */
+      }
+      .wa-button {
+        width: 50px;
+        height: 50px;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
       }
     }
   </style>
@@ -613,19 +709,19 @@
     </div>
   </section>
 
-  <!-- 5. HUBUNGI KAMI (2 TOMBOL  LANGSUNG + INSTAGRAM RESMI @tali_idcard) -->
+  <!-- 5. HUBUNGI KAMI (2 TOMBOL LANGSUNG + INSTAGRAM RESMI @tali_idcard) -->
   <section id="hubungi-kami" class="py-16 sm:py-24 bg-white">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl mb-10 sm:mb-12">
         <p class="text-sm font-semibold text-[#C5932A] uppercase tracking-wider mb-2">Kontak Resmi</p>
         <h2 class="text-2xl sm:text-3xl font-bold text-[#0A365C] tracking-tight">Hubungi Kami</h2>
         <p class="mt-2.5 text-slate-600 text-sm sm:text-base leading-relaxed">
-          Silakan hubungi salah satu nomor  resmi atau kunjungi Instagram <strong class="text-slate-800">Godongmas</strong> untuk konsultasi spesifikasi, katalog hasil produksi, dan pemesanan.
+          Silakan hubungi salah satu nomor resmi atau kunjungi Instagram <strong class="text-slate-800">Godongmas</strong> untuk konsultasi spesifikasi, katalog hasil produksi, dan pemesanan.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-        <!--  1: +62 821-3367-5175 -->
+        <!-- Admin 1: +62 821-3367-5175 -->
         <div class="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center shrink-0">
@@ -635,7 +731,7 @@
             </div>
             <div>
               <span class="inline-block px-2.5 py-0.5 rounded-md bg-[#0A365C]/10 text-[#0A365C] text-xs font-semibold">
-                 Admin 1
+                Admin 1
               </span>
               <p class="text-xl font-bold text-slate-900 mt-1">+62 821-3367-5175</p>
             </div>
@@ -643,7 +739,7 @@
 
           <div class="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://wa.me/6282133675175"
+              href="https://wa.me/6282133675175?text=Halo%20Godongmas,%20saya%20tertarik%20dengan%20produk%20tali%20id%20card%20/%20lanyard."
               target="_blank"
               rel="noopener noreferrer"
               class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-[#0A365C] text-white font-medium text-sm hover:bg-[#072642] transition shadow-sm"
@@ -664,7 +760,7 @@
           <p id="copy-feedback-1" class="hidden text-xs font-medium text-[#0A365C]"></p>
         </div>
 
-        <!-- WhatsApp 2: +62 813-8591-5565 -->
+        <!-- Admin 2: +62 813-8591-5565 -->
         <div class="p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 shadow-sm flex flex-col justify-between space-y-6">
           <div class="flex items-center gap-4">
             <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0A365C] text-[#D4A438] flex items-center justify-center shrink-0">
@@ -682,7 +778,7 @@
 
           <div class="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://wa.me/6281385915565"
+              href="https://wa.me/6281385915565?text=Halo%20Godongmas,%20saya%20tertarik%20dengan%20produk%20tali%20id%20card%20/%20lanyard."
               target="_blank"
               rel="noopener noreferrer"
               class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl bg-[#0A365C] text-white font-medium text-sm hover:bg-[#072642] transition shadow-sm"
@@ -815,6 +911,28 @@
       </div>
     </div>
   </footer>
+
+  <!-- === TOMBOL & POPUP WHATSAPP MELAYANG === -->
+  <div class="wa-floating-container">
+    <!-- Popup Bubble (Teks di sebelah kiri tombol) -->
+    <div class="wa-popup-bubble">
+      <span class="wa-online-dot"></span>
+      Chat Kami di WhatsApp
+    </div>
+    
+    <!-- Tombol Bulat WhatsApp -->
+    <!-- Anda bisa sesuaikan nomor di bawah (contoh: 6282133675175 untuk Admin 1) -->
+    <a href="https://wa.me/6282133675175?text=Halo%20Godongmas,%20saya%20tertarik%20dengan%20produk%20tali%20id%20card%20/%20lanyard." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="wa-button" 
+       aria-label="Hubungi kami melalui WhatsApp">
+      <!-- Icon WhatsApp SVG -->
+      <svg viewBox="0 0 448 512" width="28" height="28" fill="#ffffff">
+        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+      </svg>
+    </a>
+  </div>
 
   <!-- SCRIPT INTERAKTIF -->
   <script>
@@ -954,7 +1072,7 @@
     }
 
     // Daftar cadangan dikosongkan agar tidak memunculkan gambar placeholder biru
-const FALLBACK_PORTFOLIO_ITEMS = [];
+    const FALLBACK_PORTFOLIO_ITEMS = [];
 
     let PORTFOLIO_ITEMS = FALLBACK_PORTFOLIO_ITEMS.map((item) => ({ ...item }));
     const OPEN_CAPTIONS = new Set();
