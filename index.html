@@ -369,17 +369,20 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Teks Profil Utama -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- Slideshow Persegi Panjang Responsif -->
+          <!-- Slideshow Banner Profil Minimalis & Elegan -->
           <div id="profile-banner-slideshow-wrapper" class="w-full">
-            <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+            <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-sm group">
+              
+              <!-- Container Slides -->
               <div id="profile-banner-slides" class="w-full h-full"></div>
 
+              <!-- Tombol Navigasi Panah: Tipis, Semi-Transparan, Elegan & Minimalis -->
               <button
                 id="profile-slide-prev-btn"
                 type="button"
                 onclick="changeProfileBannerSlide(-1)"
                 aria-label="Gambar profil sebelumnya"
-                class="hidden sm:flex absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/75 text-white items-center justify-center text-sm font-bold transition"
+                class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-[#0A365C] text-slate-700 hover:text-white border border-slate-200/50 items-center justify-center text-sm font-semibold transition-all duration-200 opacity-0 group-hover:opacity-100 shadow-sm"
               >
                 &lsaquo;
               </button>
@@ -388,12 +391,13 @@
                 type="button"
                 onclick="changeProfileBannerSlide(1)"
                 aria-label="Gambar profil berikutnya"
-                class="hidden sm:flex absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-950/55 hover:bg-slate-950/75 text-white items-center justify-center text-sm font-bold transition"
+                class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-[#0A365C] text-slate-700 hover:text-white border border-slate-200/50 items-center justify-center text-sm font-semibold transition-all duration-200 opacity-0 group-hover:opacity-100 shadow-sm"
               >
                 &rsaquo;
               </button>
 
-              <div id="profile-banner-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/45 backdrop-blur-xs"></div>
+              <!-- Titik Navigasi (Dots) Tipis Minimalis (Bukan Kuning) -->
+              <div id="profile-banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/60 backdrop-blur-xs border border-slate-100/50"></div>
             </div>
           </div>
 
@@ -1005,16 +1009,6 @@
 
     // === SCRIPT BANNER PROFIL ===
     const PROFILE_BANNER_SLIDES = [
-      {
-        id: 201,
-        alt: "Asian Games 2018",
-        image: "/img/banner-asian-games-2018.png"
-      },
-      {
-        id: 202,
-        alt: "Fatimah Zahra",
-        image: "/img/banner-fatimah-zahra.png"
-      }
     ];
 
     let currentProfileSlideIndex = 0;
@@ -1088,7 +1082,7 @@
       if (prevBtn) prevBtn.classList.toggle("sm:flex", showNavArrows);
       if (nextBtn) nextBtn.classList.toggle("sm:flex", showNavArrows);
 
-      if (dotsContainer) {
+            if (dotsContainer) {
         if (!showNavArrows) {
           dotsContainer.innerHTML = "";
         } else {
@@ -1099,13 +1093,12 @@
                 type="button"
                 onclick="goToProfileBannerSlide(${idx})"
                 aria-label="Slide gambar profil ${idx + 1}"
-                class="h-2 rounded-full transition-all ${active ? "w-5 bg-[#D4A438]" : "w-2 bg-white/60 hover:bg-white"}"
+                class="h-1.5 rounded-full transition-all duration-300 ${active ? "w-4 bg-[#0A365C]" : "w-1.5 bg-slate-300 hover:bg-slate-400"}"
               ></button>
             `;
           }).join("");
         }
       }
-    }
 
     function startProfileBannerAutoPlay() {
       stopProfileBannerAutoPlay();
