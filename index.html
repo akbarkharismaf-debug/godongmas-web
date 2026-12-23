@@ -369,20 +369,27 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Teks Profil Utama -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- Slideshow Banner Profil Minimalis & Elegan -->
+                    <!-- Slideshow Banner Profil Minimalis, Elegan & Dijamin Muncul -->
           <div id="profile-banner-slideshow-wrapper" class="w-full">
-            <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-sm group">
+            <div class="relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50 shadow-sm group">
               
-              <!-- Container Slides -->
-              <div id="profile-banner-slides" class="w-full h-full"></div>
+              <!-- Slides Container (Langsung berisi gambar bawaan agar tidak kosong) -->
+              <div id="profile-banner-slides" class="w-full h-full relative">
+                <img
+                  src="/img/banner-asian-games-2018.png"
+                  onerror="this.onerror=null;this.src='https://placehold.co/1080x460/f8fafc/0a365c?text=Godongmas+Lanyard';"
+                  alt="Tali ID Card Lanyard Custom Godongmas"
+                  class="w-full h-full object-cover object-center transition-opacity duration-500"
+                />
+              </div>
 
-              <!-- Tombol Navigasi Panah: Tipis, Semi-Transparan, Elegan & Minimalis -->
+              <!-- Tombol Panah: Hanya muncul samar saat kursor diarahkan ke gambar (hover) -->
               <button
                 id="profile-slide-prev-btn"
                 type="button"
                 onclick="changeProfileBannerSlide(-1)"
                 aria-label="Gambar profil sebelumnya"
-                class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-[#0A365C] text-slate-700 hover:text-white border border-slate-200/50 items-center justify-center text-sm font-semibold transition-all duration-200 opacity-0 group-hover:opacity-100 shadow-sm"
+                class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-[#0A365C] text-slate-700 hover:text-white border border-slate-200/50 items-center justify-center text-sm font-semibold transition-all duration-200 opacity-0 group-hover:opacity-100 shadow-sm z-10"
               >
                 &lsaquo;
               </button>
@@ -391,13 +398,16 @@
                 type="button"
                 onclick="changeProfileBannerSlide(1)"
                 aria-label="Gambar profil berikutnya"
-                class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-[#0A365C] text-slate-700 hover:text-white border border-slate-200/50 items-center justify-center text-sm font-semibold transition-all duration-200 opacity-0 group-hover:opacity-100 shadow-sm"
+                class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-[#0A365C] text-slate-700 hover:text-white border border-slate-200/50 items-center justify-center text-sm font-semibold transition-all duration-200 opacity-0 group-hover:opacity-100 shadow-sm z-10"
               >
                 &rsaquo;
               </button>
 
-              <!-- Titik Navigasi (Dots) Tipis Minimalis (Bukan Kuning) -->
-              <div id="profile-banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/60 backdrop-blur-xs border border-slate-100/50"></div>
+              <!-- Titik Navigasi Minimalis di Bawah (Navy & Slate, Bukan Kuning) -->
+              <div id="profile-banner-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/70 backdrop-blur-xs border border-slate-100/50 z-10">
+                <button onclick="goToProfileBannerSlide(0)" class="w-4 h-1.5 rounded-full bg-[#0A365C] transition-all duration-300"></button>
+                <button onclick="goToProfileBannerSlide(1)" class="w-1.5 h-1.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300"></button>
+              </div>
             </div>
           </div>
 
@@ -1043,13 +1053,14 @@
 
       if (PROFILE_BANNER_SLIDES.length === 0) {
         slidesContainer.innerHTML = `
-          <div class="w-full h-full flex items-center justify-center bg-slate-100 text-[#0A365C] text-xs sm:text-sm p-4 text-center">
-            Godongmas
-          </div>
+          <img
+            src="/img/banner-asian-games-2018.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/1080x460/f8fafc/0a365c?text=Godongmas+Lanyard';"
+            alt="Godongmas Lanyard"
+            class="w-full h-full object-cover object-center"
+          />
         `;
         if (dotsContainer) dotsContainer.innerHTML = "";
-        if (prevBtn) prevBtn.classList.add("hidden");
-        if (nextBtn) nextBtn.classList.add("hidden");
         return;
       }
 
@@ -1063,52 +1074,34 @@
       const activeSlide = PROFILE_BANNER_SLIDES[currentProfileSlideIndex];
       const safeAlt = escapeHtml(activeSlide.alt || "Banner Profil Godongmas");
       const safeImg = escapeHtml(activeSlide.image);
-      const renderIndex = currentProfileSlideIndex;
 
-      if (!slidesContainer.querySelector("img")) {
-        slidesContainer.innerHTML = `
-          <img
-            src="${safeImg}"
-            alt="${safeAlt}"
-            class="w-full h-full object-cover object-center"
-          />
-        `;
-      }
-
-      const preloader = new Image();
-      preloader.onload = () => {
-        if (currentProfileSlideIndex !== renderIndex) return;
-        slidesContainer.innerHTML = `
-          <img
-            src="${safeImg}"
-            alt="${safeAlt}"
-            class="w-full h-full object-cover object-center"
-          />
-        `;
-      };
-      preloader.src = activeSlide.image;
+      slidesContainer.innerHTML = `
+        <img
+          src="${safeImg}"
+          alt="${safeAlt}"
+          onerror="this.onerror=null;this.src='/img/banner-asian-games-2018.png';"
+          class="w-full h-full object-cover object-center transition-opacity duration-300"
+        />
+      `;
 
       const showNavArrows = PROFILE_BANNER_SLIDES.length > 1;
       if (prevBtn) prevBtn.classList.toggle("sm:flex", showNavArrows);
       if (nextBtn) nextBtn.classList.toggle("sm:flex", showNavArrows);
 
-            if (dotsContainer) {
-        if (!showNavArrows) {
-          dotsContainer.innerHTML = "";
-        } else {
-          dotsContainer.innerHTML = PROFILE_BANNER_SLIDES.map((_, idx) => {
-            const active = idx === currentProfileSlideIndex;
-            return `
-              <button
-                type="button"
-                onclick="goToProfileBannerSlide(${idx})"
-                aria-label="Slide gambar profil ${idx + 1}"
-                class="h-1.5 rounded-full transition-all duration-300 ${active ? "w-4 bg-[#0A365C]" : "w-1.5 bg-slate-300 hover:bg-slate-400"}"
-              ></button>
-            `;
-          }).join("");
-        }
+      if (dotsContainer && showNavArrows) {
+        dotsContainer.innerHTML = PROFILE_BANNER_SLIDES.map((_, idx) => {
+          const active = idx === currentProfileSlideIndex;
+          return `
+            <button
+              type="button"
+              onclick="goToProfileBannerSlide(${idx})"
+              aria-label="Slide gambar profil ${idx + 1}"
+              class="h-1.5 rounded-full transition-all duration-300 ${active ? "w-4 bg-[#0A365C]" : "w-1.5 bg-slate-300 hover:bg-slate-400"}"
+            ></button>
+          `;
+        }).join("");
       }
+    }
 
     function startProfileBannerAutoPlay() {
       stopProfileBannerAutoPlay();
